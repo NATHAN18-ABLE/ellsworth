@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A letter has come for you</title>
+<base href="../">
+<meta name="robots" content="noindex">
+<meta name="description" content="Turn it over and break the seal.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A letter has come for you">
+<meta property="og:description" content="Turn it over and break the seal.">
+<meta property="og:url" content="https://nathan18-able.github.io/ellsworth/open/">
+<meta property="og:image" content="https://nathan18-able.github.io/ellsworth/sealed.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual">
+<style data-own>
+:root{--bone:#f1e4c9;--ink:#2b1d13}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0c0705;color:var(--bone);color-scheme:dark;font:28px/1.3 "Letter Latin","Letter Hangul","Snell Roundhand",cursive;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#scene{position:fixed;left:0;top:var(--vt,0);width:100%;height:var(--vh,100%);display:block;cursor:text;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.writing #scene{cursor:none}
+#dark{position:fixed;inset:0;background:#0a0503;transition:opacity .7s;pointer-events:none;z-index:8}
+.ready #dark{opacity:0}.ready.dim #dark{opacity:1;transition-duration:.35s}
+#type{position:fixed;left:50%;top:40%;width:2px;height:24px;opacity:.01;border:0;padding:0;resize:none;font-size:16px;pointer-events:none;background:none;color:transparent;caret-color:transparent}
+.word{font:inherit;color:inherit;background:none;border:0;padding:8px 14px;min-height:48px;cursor:pointer;opacity:.82;text-shadow:0 1px 10px #000,0 0 3px #000;transition:opacity .25s}
+.word:hover{opacity:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+:focus-visible{outline:1px solid #f1e4c999;outline-offset:3px;border-radius:2px}
+#finish,#hand{position:fixed;transition:opacity .9s}
+#hand{top:22px;left:26px;font-size:clamp(28px,1.7vw,38px)}body:not(.tapped) #hand,body:not([data-view=write]) #hand{display:none}
+#finish{top:22px;right:26px;font-size:clamp(36px,2.25vw,52px)}
+.writing .quiet,body:not([data-view=write]) .quiet{opacity:0;pointer-events:none}.empty #finish{opacity:0;pointer-events:none}
+.words button{pointer-events:auto}
+.view{position:fixed;inset:0;display:none}
+[data-view=letter] #letter,[data-view=envelope] #envelope,[data-view=film] #film,[data-view=arrive] #arrive{display:block}
+#letter{overflow:auto;overscroll-behavior:contain}
+#sheet,#face{display:block}
+#post{display:block;width:100%;height:100%;cursor:pointer}
+#come{flex-basis:100%;text-align:center;opacity:.9;padding:4px 0}#next:empty,#come:empty{display:none}#arrive .words{background:none;min-height:150px;align-items:center}
+body[data-got] :is(#more,#tuck,#wrap,#fresh),body:not([data-got]) :is(#again,#reply,#letter .credit){display:none}
+.words{pointer-events:none;position:fixed;left:0;right:0;bottom:0;padding:44px 16px 18px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;font-size:clamp(34px,2.1vw,48px);background:linear-gradient(#0a050300,#0a0503d9 72%)}
+#names{position:absolute;color:var(--ink)}
+#names input{position:absolute;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font-family:"Letter Latin","Letter Hangul",cursive;line-height:1.25;outline:0}
+#names input::placeholder{color:#2b1d13;opacity:.34}
+#names input:focus{box-shadow:0 2px 0 #8c1c1899}
+.tool{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .32s cubic-bezier(.2,.8,.3,1)}
+.tool canvas{display:block;pointer-events:none;filter:drop-shadow(0 5px 7px #0009);transition:filter .2s}
+#stamp canvas{filter:none}.tool.held{cursor:grabbing;transition:none;z-index:3}.tool.held canvas{filter:drop-shadow(3px 22px 18px #000a)}
+#envelope:not([data-side=front]) :is(#names,#stamp),#envelope:not([data-side=back]) :is(#sealer,.small){visibility:hidden}
+#ask{align-self:center;opacity:.85;padding:8px 0;pointer-events:none}#ask:empty,#turn[hidden]{display:none}
+#envelope .words{flex-direction:column;align-items:center}
+.small{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}#envelope:not(.sealed) .small,.sealed #sealer{display:none}
+#back{position:fixed;left:18px;top:16px;font-size:clamp(29px,1.75vw,40px)}
+#film{background:#0a0503}
+#reel,#play{position:absolute;left:50%;top:calc(50% - 40px);transform:translate(-50%,-50%);max-width:calc(100% - 32px);max-height:calc(100% - 150px);width:auto;height:auto;box-shadow:0 20px 80px #000}
+#play{display:none}.made #play{display:block}.made #reel{display:none}
+#eta{align-self:center;opacity:.8;font-size:24px}
+.made .working,#film:not(.made) .finished{display:none}
+.credit{flex-basis:100%;text-align:center;font:13px/1.4 Georgia,serif;opacity:.6;margin:0}
+#note{position:fixed;left:50%;top:26px;transform:translateX(-50%);margin:0;padding:14px 46px;font-size:clamp(28px,1.7vw,40px);background:radial-gradient(closest-side,#0a0503e6 40%,#0a050300);max-width:calc(100% - 16px);text-align:center;text-shadow:0 1px 12px #000,0 0 4px #000;opacity:0;pointer-events:none;transition:opacity .4s;z-index:9}
+#note.on{opacity:1}
+@media(min-width:1201px){#note{left:26px;top:auto;bottom:128px;transform:none;background:none;padding:0;max-width:24vw;text-align:left}}
+@media(max-width:900px){#finish{background:radial-gradient(closest-side,#0a0503d9,#0a050300)}}
+@media(max-width:640px){#finish{top:12px;right:8px;font-size:30px}#hand{top:12px;left:8px;font-size:28px}.words{font-size:25px;gap:0 4px}.words .word{padding:8px}#note{top:62px;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-view="write" class="empty">
+<canvas id="scene" role="img" aria-label="A typewriter with a sheet of letter paper"></canvas>
+<textarea id="type" aria-label="Write your letter" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="1500"></textarea>
+<button id="finish" class="word quiet">Finished</button>
+<button id="hand" class="word"></button>
+
+<section id="letter" class="view" aria-label="The finished letter"><canvas id="sheet" role="img" aria-label="Your letter lying on the desk"></canvas>
+<div class="words"><button class="word" id="more">Keep writing</button><button class="word" id="tuck">Tuck in a photo</button><button class="word" id="keep">Save as a picture</button><button class="word" id="fresh">New sheet</button><button class="word" id="wrap">Put in an envelope</button><button class="word" id="again">Open it again</button><button class="word" id="reply">Write back</button><p class="credit">Piano: Salamander Grand by Alexander Holm, CC BY 3.0</p></div><input id="pick" type="file" accept="image/*" hidden></section>
+
+<section id="envelope" class="view" aria-label="Address the envelope"><canvas id="face" role="img" aria-label="An envelope"></canvas>
+<div id="names"><input id="from" aria-label="From" placeholder="Your name" maxlength="24" autocomplete="off" spellcheck="false"><input id="to" aria-label="To" placeholder="Their name" maxlength="24" autocomplete="off" spellcheck="false"></div>
+<button class="word" id="back">Back to the letter</button>
+<div class="words"><span id="ask" aria-live="polite"></span><button class="word" id="turn" hidden>Turn it over</button><div class="small"><button class="word" id="send">Send the letter</button><button class="word" id="tall">Tall film</button><button class="word" id="wide">Wide film</button></div></div>
+<button id="stamp" class="tool" aria-label="Postage stamp. Drag it onto the envelope, or press Enter to place it"><canvas></canvas></button>
+<button id="sealer" class="tool" aria-label="Seal. Drag it onto the wax, or press Enter to press it"><canvas></canvas></button></section>
+
+<section id="film" class="view" aria-label="The film of your letter"><canvas id="reel"></canvas><video id="play" controls playsinline></video>
+<div class="words"><span id="eta" class="working" aria-live="polite"></span><button class="word working" id="stop">Stop</button><button class="word finished" id="savefilm">Save the film</button><button class="word finished" id="home">Back to the envelope</button><p class="credit finished">Piano: Salamander Grand by Alexander Holm, CC BY 3.0</p></div></section>
+<section id="arrive" class="view" aria-label="A letter has come"><canvas id="post" role="img" aria-label="An envelope lying on the desk"></canvas>
+<div class="words"><span id="come" aria-live="polite"></span><button class="word" id="next"></button></div></section>
+<p id="note" role="status"></p>
+<div id="dark"></div>
+<script data-own src="assets.js"></script>
+<script data-own src="mp4-muxer.js"></script>
+<script data-own src="type.js"></script>
+<script data-own src="stage.js"></script>
+<script data-own src="letter.js"></script>
+<script data-own src="app.js"></script>
+</body>
+</html>
