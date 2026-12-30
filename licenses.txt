@@ -4,7 +4,7 @@ Piano: Salamander Grand Piano V3 by Alexander Holm, CC BY 3.0 (https://creativec
 Typewriter recordings: daktilo by Orhun Parmaksiz (MIT) and public-domain (CC0) typewriter recordings, edited and layered.
 Paper, stamp, seal and envelope sounds: CC0 recordings and Kenney impact sounds (CC0), with takes made in earshot.
 Lamp, spectacles, flowers, wood and room light: Poly Haven (CC0).
-Typefaces: Nanum Pen Script by Sandoll Communications for NAVER (OFL 1.1); Nothing You Could Do by Kimberly Geswein (OFL 1.1), rescaled; IM Fell English and IM Fell English SC by Igino Marini (OFL 1.1); Old Standard TT and Nanum Myeongjo (OFL 1.1), seen on the keys.
+Typefaces: Courier Prime by Alan Dague-Greene for Quote-Unquote Apps (OFL 1.1), on the buttons; Nanum Pen Script by Sandoll Communications for NAVER (OFL 1.1); Nothing You Could Do by Kimberly Geswein (OFL 1.1), rescaled; IM Fell English and IM Fell English SC by Igino Marini (OFL 1.1); Old Standard TT and Nanum Myeongjo (OFL 1.1), seen on the keys.
 OFL 1.1: https://openfontlicense.org   Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
 
 --- daktilo ---

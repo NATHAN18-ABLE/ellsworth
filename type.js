@@ -1,5 +1,5 @@
 // Ellsworth: text layout in a script typeface, and inked glyph sprites.
-const U = 19.5, LH = 54, COLS = 42, PW = 980, ML = (PW - COLS * U) / 2;
+const U = 19.5, LH = 54, COLS = 42, PW = 980, ML = (PW - COLS * U) / 2, ROWS = 14, SHEET = 1290, MAXP = 6; // fourteen lines fill a sheet, six sheets fill a letter
 const CHO = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'], JUNG = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],
   JONG = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
 const SPLIT = { ㄳ: 'ㄱㅅ', ㄵ: 'ㄴㅈ', ㄶ: 'ㄴㅎ', ㄺ: 'ㄹㄱ', ㄻ: 'ㄹㅁ', ㄼ: 'ㄹㅂ', ㄽ: 'ㄹㅅ', ㄾ: 'ㄹㅌ', ㄿ: 'ㄹㅍ', ㅀ: 'ㄹㅎ', ㅄ: 'ㅂㅅ', ㅘ: 'ㅗㅏ', ㅙ: 'ㅗㅐ', ㅚ: 'ㅗㅣ', ㅝ: 'ㅜㅓ', ㅞ: 'ㅜㅔ', ㅟ: 'ㅜㅣ', ㅢ: 'ㅡㅣ' };
@@ -59,7 +59,8 @@ function layout(text) {
     }
     if (li < all.length - 1) { nl(true); src++; }
   });
-  return { text, S, rows: row + 1, row, col };
+  const pages = Array.from({ length: (row / ROWS | 0) + 1 }, (_, i, a) => ({ S: [], no: i + 1, rows: Math.min(ROWS, row + 1 - i * ROWS) })); for (const s of S) pages[s.row / ROWS | 0].S.push({ ...s, row: s.row % ROWS });
+  let n = pages.length; while (n > 1 && !pages[n - 1].S.some(s => s.k === 'c' || s.k === 'j')) n--; return { text, S, rows: row + 1, row, col, pages, sheets: pages.slice(0, n) }; // an empty last sheet is not sent
 }
 // a strike leaves a mark of its own only when nothing later in the same cell replaces it
 const marks = (S, i, n) => S[i].k === 'c' || S[i].k === 'j' && (S[i].last || i === n - 1);
